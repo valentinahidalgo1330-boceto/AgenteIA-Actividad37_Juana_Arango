@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>GLAXON AI - Tienda Deportiva</title>
+
+<!-- FUENTES -->
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- N8N CHAT -->
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+<style>
+
+/* =========================
+   VARIABLES CHAT IA
+========================= */
+
+:root{
+  --chat--color-primary:#39ff14;
+  --chat--color-primary-shade-50:#2ee60f;
+  --chat--color-primary-shade-100:#26c70d;
+
+  --chat--color-secondary:#111111;
+  --chat--color-secondary-shade-50:#1a1a1a;
+
+  --chat--color-white:#ffffff;
+  --chat--color-light:#181818;
+  --chat--color-light-shade-50:#202020;
+  --chat--color-light-shade-100:#2b2b2b;
+
+  --chat--color-medium:#555;
+  --chat--color-dark:#ffffff;
+
+  --chat--window--width:380px;
+  --chat--window--height:650px;
+
+  --chat--border-radius:20px;
+
+  --chat--message--bot--background:#1a1a1a;
+  --chat--message--bot--color:#fff;
+
+  --chat--message--user--background:#39ff14;
+  --chat--message--user--color:#000;
+
+  --chat--toggle--background:#39ff14;
+  --chat--toggle--hover--background:#2ee60f;
+}
+
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#08110b;
+  color:white;
+  font-family:'DM Sans', sans-serif;
+  overflow-x:hidden;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px 20px;
+  background:
+    linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.7)),
+    url('https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=1400&auto=format&fit=crop') center/cover;
+}
+
+.hero-content{
+  max-width:850px;
+}
+
+.badge{
+  display:inline-block;
+  background:rgba(57,255,20,.1);
+  border:1px solid rgba(57,255,20,.4);
+  color:#39ff14;
+  padding:8px 18px;
+  border-radius:30px;
+  margin-bottom:20px;
+  font-size:14px;
+}
+
+.hero h1{
+  font-size:clamp(3rem,9vw,7rem);
+  font-family:'Barlow Condensed', sans-serif;
+  line-height:.9;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.hero h1 span{
+  color:#39ff14;
+  text-shadow:0 0 25px #39ff14;
+}
+
+.hero p{
+  max-width:650px;
+  margin:auto;
+  color:#cfcfcf;
+  line-height:1.7;
+  font-size:18px;
+}
+
+.hero-btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:15px 35px;
+  background:#39ff14;
+  color:black;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:700;
+  transition:.3s;
+}
+
+.hero-btn:hover{
+  transform:scale(1.05);
+}
+
+/* =========================
+   PRODUCTOS
+========================= */
+
+.section-title{
+  text-align:center;
+  margin:60px 0 20px;
+  font-size:40px;
+  font-family:'Barlow Condensed', sans-serif;
+  text-transform:uppercase;
+  color:#39ff14;
+}
+
+#productos{
+  width:100%;
+  max-width:1300px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:20px;
+}
+
+.producto{
+  background:#101010;
+  border:1px solid rgba(57,255,20,.15);
+  border-radius:20px;
+  overflow:hidden;
+  transition:.3s;
+  box-shadow:0 0 25px rgba(0,0,0,.4);
+}
+
+.producto:hover{
+  transform:translateY(-8px);
+  border-color:#39ff14;
+}
+
+.producto img{
+  width:100%;
+  height:250px;
+  object-fit:contain;
+  background:#0b0b0b;
+  padding:20px;
+  display:block;
+}
+
+.producto-info{
+  padding:20px;
+}
+
+.producto h3{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.precio{
+  color:#39ff14;
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.producto button{
+  width:100%;
+  padding:14px;
+  border:none;
+  background:#39ff14;
+  color:black;
+  font-weight:700;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.producto button:hover{
+  transform:scale(1.03);
+}
+
+/* =========================
+   BENEFICIOS
+========================= */
+
+.beneficios{
+  max-width:1200px;
+  margin:70px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+.beneficio{
+  background:#101010;
+  padding:25px;
+  border-radius:20px;
+  border:1px solid rgba(57,255,20,.15);
+}
+
+.beneficio span{
+  font-size:40px;
+}
+
+.beneficio h3{
+  margin:15px 0;
+  color:#39ff14;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  margin-top:60px;
+  padding:40px 20px;
+  background:#050505;
+  text-align:center;
+  border-top:1px solid rgba(57,255,20,.15);
+}
+
+footer p{
+  margin:10px 0;
+  color:#bdbdbd;
+}
+
+/* =========================
+   CHAT BRAND
+========================= */
+
+.glaxon-ai{
+  position:fixed;
+  bottom:95px;
+  right:20px;
+  z-index:9999;
+  color:#39ff14;
+  font-weight:bold;
+  font-size:14px;
+  text-shadow:0 0 10px #39ff14;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="badge">
+      ⚽ TEMPORADA 2026 · ENVÍOS A TODA COLOMBIA
+    </div>
+
+    <h1>
+      EQUÍPATE COMO <br>
+      <span>UN CRACK</span>
+    </h1>
+
+    <p>
+      Uniformes, balones, medias, tenis y accesorios deportivos
+      con calidad profesional.
+    </p>
+
+    <a href="#productos" class="hero-btn">
+      VER CATÁLOGO
+    </a>
+
+  </div>
+
+</section>
+
+<!-- PRODUCTOS -->
+
+<h2 class="section-title">
+  Catálogo GLAXON
+</h2>
+
+<section id="productos"></section>
+
+<!-- BENEFICIOS -->
+
+<section class="beneficios">
+
+  <div class="beneficio">
+    <span>🚚</span>
+    <h3>Envíos rápidos</h3>
+    <p>Despachamos a toda Colombia.</p>
+  </div>
+
+  <div class="beneficio">
+    <span>💳</span>
+    <h3>Pagos seguros</h3>
+    <p>Nequi, Daviplata y contraentrega.</p>
+  </div>
+
+  <div class="beneficio">
+    <span>⚽</span>
+    <h3>Calidad profesional</h3>
+    <p>Productos deportivos premium.</p>
+  </div>
+
+  <div class="beneficio">
+    <span>🔥</span>
+    <h3>Atención personalizada</h3>
+    <p>Compra fácil por WhatsApp.</p>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>⚡ GLAXON AI STORE</p>
+
+  <p>
+    Pagos: Nequi · Daviplata · Contraentrega
+  </p>
+
+  <p>
+    © 2026 GLAXON
+  </p>
+
+</footer>
+
+<!-- CHAT LABEL -->
+
+<div class="glaxon-ai">
+  ⚡ GLAXON AI
+</div>
+
+<!-- CHAT IA -->
+
+<script type="module">
+
+import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+createChat({
+
+  webhookUrl:'https://valen13.app.n8n.cloud/webhook/33c1d591-2d99-4f6c-a854-518c852e98e0/chat',
+
+  mode:'window',
+
+  showWelcomeScreen:true,
+
+  defaultLanguage:'es',
+
+  initialMessages:[
+    '⚽ Bienvenido a GLAXON',
+    'Soy tu asesor deportivo inteligente.',
+    'Puedo ayudarte con uniformes, balones, tenis y accesorios.'
+  ],
+
+  i18n:{
+    es:{
+      title:'⚡ GLAXON AI',
+      subtitle:'Tu asistente deportivo',
+      footer:'',
+      getStarted:'Comenzar',
+      inputPlaceholder:'Escribe tu mensaje...'
+    }
+  }
+
+});
+
+</script>
+
+<!-- PRODUCTOS JS -->
+
+<script>
+
+const productos = [
+
+{
+nombre:"Balón Pro 1 GOLARY",
+precio:60000,
+imagen:"https://i.imgur.com/ORgclXZ.png"
+},
+
+{
+nombre:"Balón Pro 2",
+precio:60000,
+imagen:"https://i.imgur.com/PTABqwG.png"
+},
+
+{
+nombre:"Uniforme Blanco",
+precio:80000,
+imagen:"https://i.imgur.com/cuX7ggP.png"
+},
+
+{
+nombre:"Uniforme Negro",
+precio:80000,
+imagen:"https://i.imgur.com/5t673Up.png"
+},
+
+{
+nombre:"Uniforme Azul",
+precio:80000,
+imagen:"https://i.imgur.com/4jsmZ7c.png"
+},
+
+{
+nombre:"Medias Azules",
+precio:20000,
+imagen:"https://i.imgur.com/RR9BGml.png"
+},
+
+{
+nombre:"Chaqueta Verde",
+precio:120000,
+imagen:"https://i.imgur.com/mqbaZdI.png"
+},
+
+{
+nombre:"Tenis",
+precio:150000,
+imagen:"https://i.imgur.com/sM9J8CL.png"
+},
+
+{
+nombre:"Tenis 2",
+precio:150000,
+imagen:"https://i.imgur.com/ESBuxg6.png"
+},
+
+{
+nombre:"Tenis 3",
+precio:150000,
+imagen:"https://i.imgur.com/Fj59516.png"
+}
+
+];
+
+const contenedor = document.getElementById("productos");
+
+function formato(precio){
+  return precio.toLocaleString("es-CO");
+}
+
+productos.forEach(producto => {
+
+  const card = document.createElement("div");
+
+  card.className = "producto";
+
+  card.innerHTML = `
+
+    <img src="${producto.imagen}" alt="${producto.nombre}">
+
+    <div class="producto-info">
+
+      <h3>${producto.nombre}</h3>
+
+      <div class="precio">
+        $${formato(producto.precio)}
+      </div>
+
+      <button onclick="comprar('${producto.nombre}')">
+        Comprar
+      </button>
+
+    </div>
+
+  `;
+
+  contenedor.appendChild(card);
+
+});
+
+function comprar(nombre){
+
+  const mensaje = encodeURIComponent(
+    "Hola GLAXON ⚽ estoy interesado en: " + nombre
+  );
+
+  window.open(
+    "https://wa.me/573142598596?text=" + mensaje,
+    "_blank"
+  );
+
+}
+
+</script>
+
+</body>
+</html>
